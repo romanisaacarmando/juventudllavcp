@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juventud Punilla a Rosario</title>
+<meta name="description" content="Viajá gratis desde Villa Carlos Paz al Congreso Nacional de Jóvenes en Rosario, el 5 de diciembre. Cupos limitados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: afiche de convocatoria juvenil, enérgico pero claro; cada dato se lee de un vistazo.
+IDEA: el boleto de colectivo. La página se comporta como un pasaje: el formulario es "sacar tu lugar".
+PICTURE: escena del colectivo en la ruta hacia el Monumento a la Bandera, con un águila arriba.
+COLOUR and TYPE: violeta pleno dominante, celeste y blanco de apoyo, amarillo sol como acento. Anton + Inter.
+LAYOUT: portada en banda violeta, datos como talón de boleto, formulario en una columna, pie simple.
+*/
+:root{color-scheme:light dark;
+  --vio:#5b1f9e;--vio2:#3d1270;--cel:#74c3ec;--sol:#ffd23f;
+  --bg:light-dark(#ffffff,#140a22);--ink:light-dark(#1b1030,#f3eefb);
+  --soft:light-dark(#f4effb,#211435);--line:light-dark(#ddd2ee,#3a2756);--muted:light-dark(#5d4f73,#bcaed3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:var(--vio2);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px)}
+nav b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px;letter-spacing:.5px}
+nav a.cta{background:var(--sol);color:#1b1030;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.hero{background:var(--vio);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;gap:24px}
+.hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(44px,8vw,96px);line-height:1;margin:0;text-wrap:balance}
+.hero p.lead{font-size:clamp(17px,2vw,21px);max-width:60ch;margin:0}
+.top{display:grid;gap:24px;align-items:center}
+.top .txt{display:grid;gap:20px;align-content:center}
+.top:has(.foto){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.foto{margin:0;position:relative}
+.foto img{display:block;width:100%;height:auto;aspect-ratio:927/622;object-fit:cover;border-radius:18px;border:5px solid #fff;box-shadow:0 18px 40px rgb(20 5 45/.45)}
+.foto figcaption{position:absolute;left:16px;bottom:16px;background:var(--sol);color:#1b1030;font-weight:800;padding:8px 14px;border-radius:8px;font-size:16px}
+@media(max-width:820px){.top:has(.foto){grid-template-columns:minmax(0,1fr)}.top:has(.foto) .txt{display:contents}.top:has(.foto) h1{order:1}.top:has(.foto) .foto{order:2}.top:has(.foto) .lead{order:3}.top:has(.foto) #presBox{order:4}}
+.pres{display:inline-block;background:var(--sol);color:#1b1030;font-weight:800;padding:8px 14px;border-radius:8px;font-size:17px}
+.fig{position:relative;min-height:300px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ticket{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);color:var(--ink);border-radius:16px;margin-top:-40px;position:relative;box-shadow:0 12px 30px rgb(30 10 60/.25);overflow:hidden}
+.ticket div{padding:18px 20px;border-inline-start:2px dashed var(--line)}
+.ticket div:first-child{border:0}
+.ticket small{display:block;color:var(--muted);font-size:13px;font-weight:600}
+.ticket strong{font-size:19px;white-space:nowrap}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(32px,4.5vw,48px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+ul.points{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px}
+ul.points li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+ul.points svg{width:28px;height:28px}
+.seats{background:var(--soft);border-radius:16px;padding:18px 20px;margin-top:22px}
+.seats .num{font-family:Anton,Impact,sans-serif;font-size:clamp(40px,6vw,56px);line-height:1;color:var(--vio)}
+:root[data-theme=dark] .seats .num{color:var(--cel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seats .num{color:var(--cel)}}
+.meter{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;background:var(--vio);width:0;transition:width .8s}
+form{background:var(--soft);border:2px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{font:16px Inter,system-ui,sans-serif;padding:12px 14px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.check{grid-template-columns:24px 1fr;align-items:start;font-weight:400;font-size:14px}
+.check input{min-height:auto;width:22px;height:22px;margin:2px 0 0}
+.note{font-size:14px;color:var(--muted);margin:0}
+.warn{background:light-dark(#fff6d6,#3a3010);border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+button{font:800 18px Inter,system-ui,sans-serif;background:var(--vio);color:#fff;border:0;border-radius:12px;min-height:56px;padding:0 20px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.msg{border-radius:12px;padding:16px;display:none}
+.msg.ok{display:block;background:light-dark(#e6f6ea,#12301b)}
+.msg.err{display:block;background:light-dark(#fde8e8,#3a1515)}
+.msg a.wa{display:inline-flex;margin-top:10px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px;min-height:44px;align-items:center}
+.full{display:none;background:var(--vio2);color:#fff;border-radius:18px;padding:24px}
+details{border-top:2px solid var(--line);padding:14px 0}
+details summary{font-weight:800;cursor:pointer;min-height:32px}
+footer{background:var(--vio2);color:#e9dcff;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}.ticket{grid-template-columns:repeat(2,minmax(0,1fr))}.ticket div:nth-child(3){border:0}.ticket div:nth-child(n+3){border-top:2px dashed var(--line)}}
+@media(max-width:520px){.foto figcaption{font-size:13px;left:10px;right:10px;bottom:10px;padding:6px 10px;text-align:center}.row{grid-template-columns:minmax(0,1fr)}.ticket strong{font-size:17px;white-space:normal}.fig{min-height:220px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+#bus{animation:drive 6s ease-in-out infinite alternate}
+@keyframes drive{from{transform:translateX(0)}to{transform:translateX(40px)}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>JUVENTUD PUNILLA</b><a class="cta" href="#anotate">Reservá tu lugar</a></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="top">
+      <div class="txt">
+        <h1>Juventud Punilla se va a Rosario</h1>
+        <p class="lead" id="lead"></p>
+        <div id="presBox"></div>
+      </div>
+      
+    </div>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice">
+        <circle cx="930" cy="110" r="70" fill="#ffd23f"/>
+        <path d="M0 230 Q200 170 380 215 T760 205 T1200 200 V320 H0Z" fill="#4a1888"/>
+        <!-- Monumento a la Bandera (silueta simplificada) -->
+        <g fill="#2c0b55">
+          <rect x="760" y="70" width="34" height="160"/>
+          <polygon points="760,70 777,40 794,70"/>
+          <rect x="690" y="185" width="230" height="45"/>
+          <rect x="650" y="210" width="310" height="20"/>
+        </g>
+        <!-- águila -->
+        <g fill="#fff" opacity=".9">
+          <path d="M300 70 q40 -30 90 -10 q-30 0 -45 15 q40 -8 70 8 q-45 2 -60 20 l-10 12 l-8 -12 q-20 -20 -37 -33z"/>
+        </g>
+        <!-- ruta -->
+        <path d="M0 262 H1200 V320 H0Z" fill="#1d0b36"/>
+        <g fill="#ffd23f"><rect x="40" y="286" width="60" height="6"/><rect x="200" y="286" width="60" height="6"/><rect x="360" y="286" width="60" height="6"/><rect x="520" y="286" width="60" height="6"/><rect x="680" y="286" width="60" height="6"/><rect x="840" y="286" width="60" height="6"/><rect x="1000" y="286" width="60" height="6"/></g>
+        <!-- colectivo -->
+        <g id="bus">
+          <rect x="150" y="170" width="330" height="92" rx="16" fill="#fff"/>
+          <rect x="150" y="226" width="330" height="14" fill="#74c3ec"/>
+          <rect x="150" y="240" width="330" height="22" rx="0" fill="#5b1f9e"/>
+          <g fill="#2c0b55"><rect x="170" y="184" width="52" height="34" rx="5"/><rect x="232" y="184" width="52" height="34" rx="5"/><rect x="294" y="184" width="52" height="34" rx="5"/><rect x="356" y="184" width="52" height="34" rx="5"/><rect x="418" y="184" width="48" height="34" rx="5"/></g>
+          <rect x="150" y="170" width="330" height="6" rx="3" fill="#fff" opacity=".6"/>
+          <circle cx="215" cy="264" r="20" fill="#140a22"/><circle cx="215" cy="264" r="8" fill="#bcaed3"/>
+          <circle cx="415" cy="264" r="20" fill="#140a22"/><circle cx="415" cy="264" r="8" fill="#bcaed3"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="ticket">
+      <div><small>Fecha</small><strong>5 de diciembre</strong></div>
+      <div><small>Destino</small><strong>Rosario, Santa Fe</strong></div>
+      <div><small>Salida</small><strong>Villa Carlos Paz</strong></div>
+      <div><small>Viaje</small><strong>Gratis, ida y vuelta</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="anotate">
+  <div class="wrap grid2">
+    <div>
+      <h2>Viajá gratis. Los cupos son limitados.</h2>
+      <p>El colectivo ya está pago. Anotate con tus datos y te guardamos el asiento. Cuando se llene el colectivo, se cierra la inscripción.</p>
+      <ul class="points">
+        <li><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#5b1f9e"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="3" fill="none"/></svg><span><b>Traslado incluido</b> de ida y vuelta desde Villa Carlos Paz.</span></li>
+        <li><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#5b1f9e"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="3" fill="none"/></svg><span><b>Horario y punto de salida</b> a confirmar. Te avisamos por WhatsApp.</span></li>
+        <li><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#5b1f9e"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="3" fill="none"/></svg><span><b>Llevá tu documento</b> el día del viaje: lo piden para la lista de pasajeros.</span></li>
+      </ul>
+      <div class="seats" aria-live="polite">
+        <div class="num" id="seatNum">–</div>
+        <div id="seatTxt">lugares en el colectivo</div>
+        <div class="meter"><i id="seatBar"></i></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="full" id="fullBox">
+        <h2 style="color:#fff">¡Se llenó el colectivo!</h2>
+        <p>Ya no quedan asientos. Escribinos para anotarte en la lista de espera por si se libera un lugar.</p>
+        <p><a class="cta" style="background:#ffd23f;color:#1b1030;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px;display:inline-flex" id="waitLink" href="#">Lista de espera por WhatsApp</a></p>
+        <p class="note" style="color:#e9dcff" id="waitTxt"></p>
+      </div>
+
+      <form id="f" novalidate>
+        <div class="row">
+          <label>Nombre<input id="nombre" name="nombre" autocomplete="given-name" required></label>
+          <label>Apellido<input id="apellido" name="apellido" autocomplete="family-name" required></label>
+        </div>
+        <div class="row">
+          <label>Documento (DNI)<input id="dni" name="dni" inputmode="numeric" pattern="[0-9]{7,8}" required placeholder="Sin puntos"></label>
+          <label>Edad<input id="edad" name="edad" type="number" min="14" max="99" inputmode="numeric" required></label>
+        </div>
+        <div class="warn" id="menor">Si sos menor de 18 años, vas a necesitar una <b>autorización firmada por tu madre, padre o tutor</b> para viajar. Te la mandamos por WhatsApp.</div>
+        <label>WhatsApp<input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Ej: 3541 123456"></label>
+        <label>Localidad
+          <select id="loc" name="loc" required>
+            <option value="">Elegí una opción</option>
+            <option>Villa Carlos Paz</option><option>Cosquín</option><option>La Falda</option><option>Bialet Massé</option><option>Santa María de Punilla</option><option>Tanti</option><option>Capilla del Monte</option><option>Huerta Grande</option><option>Valle Hermoso</option><option>Otra</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="ok" required><span>Acepto que usen mis datos solo para organizar este viaje y armar la lista de pasajeros.</span></label>
+        <button type="submit" id="btn">Reservar mi lugar gratis</button>
+        <div class="msg" id="msg" role="status"></div>
+        <p class="note">Un lugar por persona. Si después no podés ir, avisanos así se lo damos a otro.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+  <div class="wrap" style="max-width:820px">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Tengo que pagar algo?</summary><p>No. El traslado de ida y vuelta ya está pago. Solo tenés que anotarte.</p></details>
+    <details><summary>¿A qué hora sale el colectivo?</summary><p>El horario y el punto exacto de salida en Villa Carlos Paz se confirman en los próximos días. Te avisamos por WhatsApp al número que dejes.</p></details>
+    <details><summary>¿Puedo anotar a un amigo?</summary><p>Sí, pero cada persona tiene que completar su propio formulario con sus datos.</p></details>
+    <details><summary>Soy menor de edad, ¿puedo ir?</summary><p>Sí, con una autorización firmada por tu madre, padre o tutor. La tenés que llevar el día del viaje.</p></details>
+    <details><summary>¿Qué pasa si se llenan los cupos?</summary><p>La inscripción se cierra sola. Podés escribirnos para quedar en lista de espera.</p></details>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">
+  <span>Juventud Punilla · Congreso Nacional de Jóvenes · Rosario, 5 de diciembre</span>
+  <span id="footWa"></span>
+</div></footer>
+
+<script>
+{
+/* ================== CONFIGURACIÓN ================== */
+const CON_PRESIDENTE = false;      // true: anuncia al presidente; false: no lo menciona
+const CUPOS = 45;                     // asientos del colectivo
+const WHATSAPP = "5493541583781";     // número de la organización, con 549 + característica, sin espacios
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbx7ADwmCpKxNU6g0aVaxw9tMY6WXlfmB0jw7rFfvHd9RCLFIMryWbDt-X9Nr_gwvHN5/exec";                  // URL del Google Apps Script (ver instrucciones). Vacío = se envía por WhatsApp
+/* =================================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const waShow = WHATSAPP.replace(/^549/,"").replace(/(\d{4})(\d+)/,"$1 $2");
+
+$("lead").textContent = CON_PRESIDENTE
+  ? "El 5 de diciembre viajamos juntos al Congreso Nacional de Jóvenes, un encuentro con jóvenes de toda la Argentina y la presencia del presidente Javier Milei."
+  : "El 5 de diciembre viajamos juntos al Congreso Nacional de Jóvenes, un encuentro con jóvenes de toda la Argentina para compartir, participar y ser protagonistas.";
+if (CON_PRESIDENTE && !document.querySelector(".foto")) $("presBox").innerHTML = '<span class="pres">Con la presencia del presidente Javier Milei</span>';
+$("footWa").textContent = "Consultas por WhatsApp: " + waShow;
+$("waitTxt").textContent = "WhatsApp: " + waShow;
+$("waitLink").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hola, quiero anotarme en la lista de espera para el viaje a Rosario del 5 de diciembre.");
+
+function seats(taken){
+  const left = Math.max(0, CUPOS - taken);
+  $("seatNum").textContent = taken == null ? CUPOS : left;
+  $("seatTxt").textContent = taken == null ? "lugares en total. ¡Anotate antes de que se llene!" : (left === 1 ? "lugar libre en el colectivo" : "lugares libres en el colectivo");
+  $("seatBar").style.width = (taken == null ? 0 : Math.min(100, taken / CUPOS * 100)) + "%";
+  if (taken != null && left === 0){ $("f").style.display = "none"; $("fullBox").style.display = "block"; }
+}
+seats(null);
+if (ENDPOINT){
+  fetch(ENDPOINT).then(r=>r.json()).then(d=>seats(Number(d.inscriptos)||0)).catch(()=>{});
+}
+
+$("edad").addEventListener("input", e => { $("menor").style.display = (+e.target.value && +e.target.value < 18) ? "block" : "none"; });
+
+function show(kind, html){ const m=$("msg"); m.className="msg "+kind; m.innerHTML=html; }
+
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const d = {nombre:$("nombre").value.trim(), apellido:$("apellido").value.trim(), dni:$("dni").value.replace(/\D/g,""), edad:$("edad").value, tel:$("tel").value.trim(), loc:$("loc").value};
+  if (!d.nombre || !d.apellido) return show("err","Completá tu nombre y apellido.");
+  if (!/^\d{7,8}$/.test(d.dni)) return show("err","Revisá el documento: tiene que tener 7 u 8 números, sin puntos.");
+  if (!(+d.edad >= 14 && +d.edad <= 99)) return show("err","Revisá la edad.");
+  if (d.tel.replace(/\D/g,"").length < 8) return show("err","Revisá el número de WhatsApp.");
+  if (!d.loc) return show("err","Elegí tu localidad.");
+  if (!$("ok").checked) return show("err","Tenés que aceptar el uso de tus datos para el viaje.");
+
+  const txt = `Hola, quiero reservar mi lugar gratis en el colectivo a Rosario (5 de diciembre).\nNombre: ${d.nombre} ${d.apellido}\nDNI: ${d.dni}\nEdad: ${d.edad}\nWhatsApp: ${d.tel}\nLocalidad: ${d.loc}`;
+  const wa = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(txt);
+
+  if (!ENDPOINT){
+    return show("ok", `<b>¡Último paso, ${esc(d.nombre)}!</b><br>Mandanos tus datos por WhatsApp para confirmar tu asiento.<br><a class="wa" href="${wa}">Enviar por WhatsApp</a><br><small>Si el botón no abre, escribí al ${esc(waShow)}.</small>`);
+  }
+  $("btn").disabled = true; $("btn").textContent = "Reservando…";
+  try{
+    const r = await fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(d)});
+    const res = await r.json();
+    if (res.ok){
+      seats(Number(res.inscriptos)||0);
+      $("f").reset(); $("menor").style.display="none";
+      show("ok", `<b>¡Listo, ${esc(d.nombre)}! Tu lugar está reservado.</b><br>Te vamos a escribir por WhatsApp con el horario y el punto de salida.`);
+    } else if (res.motivo === "lleno"){
+      seats(CUPOS);
+    } else if (res.motivo === "duplicado"){
+      show("err","Ese documento ya está anotado. Si tenés dudas, escribinos al " + esc(waShow) + ".");
+    } else throw 0;
+  }catch(_){
+    show("err", `No pudimos guardar tu reserva. Probá de nuevo o mandanos tus datos por WhatsApp.<br><a class="wa" href="${wa}">Enviar por WhatsApp</a>`);
+  }finally{ $("btn").disabled = false; $("btn").textContent = "Reservar mi lugar gratis"; }
+});
+}
+</script>
+</body>
+</html>
